@@ -9,12 +9,11 @@
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="10*"/>
-            <RowDefinition Height="10*"/>
-            <RowDefinition Height="10*"/>
-            <RowDefinition Height="10*"/>
-            <RowDefinition Height="50*"/>
-            <RowDefinition Height="10*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="40*"/>
         </Grid.RowDefinitions>
 
         <Label Text="Total Spending" Grid.Column="0" Grid.Row="0" HorizontalTextAlignment="Center"/>
@@ -25,18 +24,6 @@
 
         <Label Text="[Budget amount here]" Grid.Column="0" Grid.Row="3" HorizontalTextAlignment="Center"/>
 
-        <Image Source="expense tracking app ui.png" Grid.Column="0" Grid.Row="4" Aspect="AspectFit"/>
-
-        <Grid Grid.Row="5" Grid.Column="0" ColumnSpacing="10">
-
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-        </Grid>
+        <Image Source="expense_tracking_app_ui.png" Grid.Column="0" Grid.Row="4" Aspect="AspectFit"/>
     </Grid>
 </ContentPage>

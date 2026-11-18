@@ -66,6 +66,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiAsset Include="Resources\Images\add_icon.png" />
+	  <MauiAsset Include="Resources\Images\expense_tracking_app_ui.png" />
+	  <MauiAsset Include="Resources\Images\home_icon.png" />
+	  <MauiAsset Include="Resources\Images\settings_icon.png" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 	</ItemGroup>
