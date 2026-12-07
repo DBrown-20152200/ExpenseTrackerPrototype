@@ -3,8 +3,7 @@
     x:Class="ExpenseTrackerPrototype.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ExpenseTrackerPrototype"
-    Title="ExpenseTrackerPrototype">
+    xmlns:local="clr-namespace:ExpenseTrackerPrototype">
 
     <TabBar>
         <Tab Icon="settings_icon.png" Title="Settings">
@@ -15,6 +14,9 @@
         </Tab>
         <Tab Icon="add_icon.png" Title="Add">
             <ShellContent ContentTemplate="{DataTemplate local:NewPurchase}" Route="NewPurchase"/>
+        </Tab>
+        <Tab Icon="settings_icon.png" Title="Manage">
+            <ShellContent ContentTemplate="{DataTemplate local:ManagePage}" Route="ManagePage"/>
         </Tab>
     </TabBar>
 
