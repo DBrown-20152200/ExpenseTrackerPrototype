@@ -2,11 +2,35 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ExpenseTrackerPrototype.ManagePage">
-    
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <Grid HorizontalOptions="Center" Padding="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="60*"/>
+            <RowDefinition Height="15*"/>
+        </Grid.RowDefinitions>
+
+        <Label Text="Manage Purchase Categories" Grid.Row="0" FontSize="Title" HorizontalOptions="Center"/>
+
+        <ListView Grid.Row="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout>
+                        <Label x:Name="CategoryLabel" Text="Category Name" HorizontalOptions="Start"/>
+                        <Image x:Name="CategoryImage" HorizontalOptions="End"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="50" HorizontalOptions="Center">
+            <Button x:Name="DeleteCategoryButton" Text="Delete" HorizontalOptions="Start" FontSize="Large" WidthRequest="150" CornerRadius="40" Clicked="DeleteCategoryButton_Clicked"/>
+            <Button x:Name="NewCategoryButton" Text="+" HorizontalOptions="End" FontSize="Title" WidthRequest="125" CornerRadius="40" Clicked="NewCategoryButton_Clicked"/>
+        </HorizontalStackLayout>
+
+    </Grid>
 </ContentPage>

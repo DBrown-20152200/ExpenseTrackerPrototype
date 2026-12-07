@@ -6,4 +6,14 @@ public partial class ManagePage : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void DeleteCategoryButton_Clicked(object sender, EventArgs e)
+    {
+
+    }
+
+    private void NewCategoryButton_Clicked(object sender, EventArgs e)
+    {
+
+    }
 }
