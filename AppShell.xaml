@@ -6,18 +6,16 @@
     xmlns:local="clr-namespace:ExpenseTrackerPrototype">
 
     <TabBar>
-        <Tab Icon="settings_icon.png" Title="Settings">
-            
+        <Tab Icon="settings_icon.png" Title="Manage">
+            <ShellContent ContentTemplate="{DataTemplate local:ManagePage}" Route="ManagePage"/>
         </Tab>
-        <Tab Icon="home_icon.png" Title="Home">
+        <Tab Icon="home_icon.png" Title="Home" x:Name="HomeTab">
             <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
         </Tab>
         <Tab Icon="add_icon.png" Title="Add">
             <ShellContent ContentTemplate="{DataTemplate local:NewPurchase}" Route="NewPurchase"/>
         </Tab>
-        <Tab Icon="settings_icon.png" Title="Manage">
-            <ShellContent ContentTemplate="{DataTemplate local:ManagePage}" Route="ManagePage"/>
-        </Tab>
+
     </TabBar>
 
 </Shell>

@@ -9,21 +9,31 @@
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
+            <RowDefinition Height="5*"/>
             <RowDefinition Height="15*"/>
+            <RowDefinition Height="5*"/>
             <RowDefinition Height="15*"/>
-            <RowDefinition Height="15*"/>
-            <RowDefinition Height="15*"/>
-            <RowDefinition Height="40*"/>
+            <RowDefinition Height="60*"/>
         </Grid.RowDefinitions>
 
-        <Label Text="Total Spending" Grid.Column="0" Grid.Row="0" HorizontalTextAlignment="Center"/>
+        <Label Text="Total Spending" Grid.Column="0" Grid.Row="0" HorizontalTextAlignment="Center" FontSize="Title"/>
 
-        <Label Text="$[Spending amount here]" Grid.Column="0" Grid.Row="1" HorizontalTextAlignment="Center"/>
+        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="1">
+            <HorizontalStackLayout>
+                <Label Text="$[Spending amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
+                <Image />
+            </HorizontalStackLayout>
+        </Border>
 
-        <Label Text="This Month's Budget" Grid.Column="0" Grid.Row="2" HorizontalTextAlignment="Center"/>
+        <Label Text="This Month's Budget" Grid.Column="0" Grid.Row="2" HorizontalTextAlignment="Center" FontSize="Title"/>
 
-        <Label Text="[Budget amount here]" Grid.Column="0" Grid.Row="3" HorizontalTextAlignment="Center"/>
-
+        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="3">
+            <VerticalStackLayout>
+                <Label Text="[Budget amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
+                <Label Text="Amount Remaining" HorizontalTextAlignment="Center" FontSize="Subtitle"/>
+            </VerticalStackLayout>
+        </Border>
+        
         <Image Source="expense_tracking_app_ui.png" Grid.Column="0" Grid.Row="4" Aspect="AspectFit"/>
     </Grid>
 </ContentPage>
