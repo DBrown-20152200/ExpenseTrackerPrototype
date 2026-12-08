@@ -15,7 +15,5 @@
         <Tab Icon="add_icon.png" Title="Add">
             <ShellContent ContentTemplate="{DataTemplate local:NewPurchase}" Route="NewPurchase"/>
         </Tab>
-
     </TabBar>
-
 </Shell>

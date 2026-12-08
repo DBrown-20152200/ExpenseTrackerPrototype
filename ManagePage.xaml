@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ExpenseTrackerPrototype.ManagePage">
 
-    <ScrollView>
+    <ScrollView x:Name="ManageScrollView">
         <VerticalStackLayout Spacing="220">
             <Grid HorizontalOptions="Center" Padding="15" RowSpacing="100">
                 <Grid.ColumnDefinitions>
@@ -18,7 +18,7 @@
 
                 <Label Text="Manage Purchase Categories" Grid.Row="0" FontSize="Title" HorizontalOptions="Center"/>
 
-                <ListView Grid.Row="1" x:Name="CategoriesListView">
+                <ListView Grid.Row="1" x:Name="CategoriesListView" ItemTapped="CategoriesListView_ItemTapped">
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <ViewCell>
@@ -37,11 +37,12 @@
                 </HorizontalStackLayout>
 
             </Grid>
-            <Grid Padding="15" RowSpacing="15">
+            <Grid Padding="15" RowSpacing="100">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -58,7 +59,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="25*"/>
@@ -80,9 +81,9 @@
                     <Button Text="." Grid.Row="3" Grid.Column="1" Clicked="DecimalPoint_Clicked"/>
 
                     <Button Text="Back" Grid.Row="0" Grid.Column="3" Grid.RowSpan="2" Clicked="BackspaceButton_Clicked"/>
-                    
-                    <Button  Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
-                    <Button Text="Enter" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
+
+                    <Button Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
+                    <Button  Text="Enter" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
 
                 </Grid>
 
