@@ -15,7 +15,7 @@
         
         <Entry x:Name="CategoryNameEntry" Placeholder="Category Name:" Grid.Column="0" Grid.Row="0"/>
         
-        <Picker x:Name="CategoryColourPicker" Grid.Column="1" Grid.Row="0" BackgroundColor="Gray"/>
+        <Picker x:Name="CategoryColourPicker" Grid.Column="1" Grid.Row="0" BackgroundColor="LightGray"/>
 
         <ListView Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" x:Name="CategoriesListView">
             <ListView.ItemTemplate>

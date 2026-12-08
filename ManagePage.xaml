@@ -51,7 +51,7 @@
                 <Label Text="Set New Budget" FontSize="Title" HorizontalOptions="Center" Grid.Row="0"/>
 
                 <Border Grid.Row="1" StrokeShape="RoundRectangle 60,60,60,60" StrokeThickness="4">
-                    <Label Text="[Budget Amount]" FontSize="Title" HorizontalOptions="Center"/>
+                    <Entry Placeholder="Enter Budget Amount" FontSize="Title" HorizontalOptions="Center" IsReadOnly="True"/>
                 </Border>
 
                 <Grid Grid.Row="2" ColumnSpacing="10" RowSpacing="10">

@@ -3,37 +3,69 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ExpenseTrackerPrototype.MainPage">
 
-    <Grid HorizontalOptions="Center" Padding="15" RowSpacing="10">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+    <ScrollView>
+        <VerticalStackLayout Spacing="200">
+            <Grid HorizontalOptions="Center" Padding="15" RowSpacing="50">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="5*"/>
-            <RowDefinition Height="15*"/>
-            <RowDefinition Height="5*"/>
-            <RowDefinition Height="15*"/>
-            <RowDefinition Height="60*"/>
-        </Grid.RowDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5*"/>
+                    <RowDefinition Height="15*"/>
+                    <RowDefinition Height="5*"/>
+                    <RowDefinition Height="15*"/>
+                    <RowDefinition Height="60*"/>
+                </Grid.RowDefinitions>
 
-        <Label Text="Total Spending" Grid.Column="0" Grid.Row="0" HorizontalTextAlignment="Center" FontSize="Title"/>
+                <Label Text="Total Spending" Grid.Column="0" Grid.Row="0" HorizontalTextAlignment="Center" FontSize="Title"/>
 
-        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="1" StrokeThickness="4">
-            <HorizontalStackLayout>
-                <Label Text="$[Spending amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
-                <Image />
-            </HorizontalStackLayout>
-        </Border>
+                <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="1" StrokeThickness="4">
+                    <HorizontalStackLayout>
+                        <Label Text="$[Spending amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
+                        <Image />
+                    </HorizontalStackLayout>
+                </Border>
 
-        <Label Text="This Month's Budget" Grid.Column="0" Grid.Row="2" HorizontalTextAlignment="Center" FontSize="Title"/>
+                <Label Text="This Month's Budget" Grid.Column="0" Grid.Row="2" HorizontalTextAlignment="Center" FontSize="Title"/>
 
-        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="3" StrokeThickness="4">
-            <VerticalStackLayout>
-                <Label Text="[Budget amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
-                <Label Text="Amount Remaining" HorizontalTextAlignment="Center" FontSize="Subtitle"/>
-            </VerticalStackLayout>
-        </Border>
-        
-        <Image Source="expense_tracking_app_ui.png" Grid.Column="0" Grid.Row="4" Aspect="AspectFit"/>
-    </Grid>
+                <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="3" StrokeThickness="4">
+                    <VerticalStackLayout>
+                        <Label Text="[Budget amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
+                        <Label Text="Amount Remaining" HorizontalTextAlignment="Center" FontSize="Subtitle"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Image Source="expense_tracking_app_ui.png" Grid.Column="0" Grid.Row="4" Aspect="AspectFit"/>
+            </Grid>
+            <Grid HorizontalOptions="Center" Padding="20" RowSpacing="30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Text="Recent Purchases" FontSize="Title" Grid.Row="0"  HorizontalOptions="Center"/>
+
+                <ListView Grid.Row="1" x:Name="PurchasesListView" ItemsSource="{Binding purchases}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label x:Name="PurchaseLabel" Grid.Column="0" HorizontalOptions="Start" Text="{Binding Name}" VerticalOptions="Center" FontSize="Medium"/>
+                                    <Label x:Name="PurchaseAmountLabel" Grid.Column="1" HorizontalOptions="End" Text="{Binding Price}" VerticalOptions="Center" FontSize="Medium"/>
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

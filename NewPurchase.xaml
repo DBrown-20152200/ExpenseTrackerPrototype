@@ -2,4 +2,62 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ExpenseTrackerPrototype.NewPurchase">
+
+    <ScrollView>
+        <Grid HorizontalOptions="Center" Padding="20" RowSpacing="50" ColumnSpacing="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20*"/>
+                <ColumnDefinition Width="80*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10*"/>
+                <RowDefinition Height="10*"/>
+                <RowDefinition Height="10*"/>
+                <RowDefinition Height="70*"/>
+            </Grid.RowDefinitions>
+
+            <Label Text="New Purchase" FontSize="Title" HorizontalOptions="Center" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+
+            <Label Text="Price" FontSize="Title" HorizontalOptions="Center" Grid.Row="1" VerticalOptions="Center"/>
+            <Border Grid.Column="1" Grid.Row="1" StrokeShape="RoundRectangle 60,60,60,60" StrokeThickness="4">
+                <Entry Placeholder="Enter Price" FontSize="Title" HorizontalOptions="Center" IsReadOnly="True"/>
+            </Border>
+
+            <Picker x:Name="CategoryPicker" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="LightGray"/>
+
+            <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" ColumnSpacing="10" RowSpacing="10" WidthRequest="350">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25*"/>
+                    <RowDefinition Height="25*"/>
+                    <RowDefinition Height="25*"/>
+                    <RowDefinition Height="25*"/>
+                </Grid.RowDefinitions>
+
+                <Button Text="1" FontSize="Subtitle" Grid.Row="2" Grid.Column="2" Clicked="NumberButton_Clicked"/>
+                <Button Text="2" FontSize="Subtitle" Grid.Row="2" Grid.Column="1" Clicked="NumberButton_Clicked"/>
+                <Button Text="3" FontSize="Subtitle" Grid.Row="2" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                <Button Text="4" FontSize="Subtitle" Grid.Row="1" Grid.Column="2" Clicked="NumberButton_Clicked"/>
+                <Button Text="5" FontSize="Subtitle" Grid.Row="1" Grid.Column="1" Clicked="NumberButton_Clicked"/>
+                <Button Text="6" FontSize="Subtitle" Grid.Row="1" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                <Button Text="7" FontSize="Subtitle" Grid.Row="0" Grid.Column="2" Clicked="NumberButton_Clicked"/>
+                <Button Text="8" FontSize="Subtitle" Grid.Row="0" Grid.Column="1" Clicked="NumberButton_Clicked"/>
+                <Button Text="9" FontSize="Subtitle" Grid.Row="0" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                <Button Text="0" FontSize="Subtitle" Grid.Row="3" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                <Button Text="." FontSize="Subtitle" Grid.Row="3" Grid.Column="1" Clicked="DecimalPoint_Clicked"/>
+
+                <Button Text="Back" FontSize="Subtitle" Grid.Row="0" Grid.Column="3" Grid.RowSpan="2" Clicked="BackspaceButton_Clicked"/>
+
+                <Button Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
+                <Button  Text="Enter" FontSize="Subtitle" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
+
+            </Grid>
+
+        </Grid>
+    </ScrollView>
 </ContentPage>
