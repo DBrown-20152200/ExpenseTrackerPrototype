@@ -18,7 +18,7 @@
 
         <Label Text="Total Spending" Grid.Column="0" Grid.Row="0" HorizontalTextAlignment="Center" FontSize="Title"/>
 
-        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="1">
+        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="1" StrokeThickness="4">
             <HorizontalStackLayout>
                 <Label Text="$[Spending amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
                 <Image />
@@ -27,7 +27,7 @@
 
         <Label Text="This Month's Budget" Grid.Column="0" Grid.Row="2" HorizontalTextAlignment="Center" FontSize="Title"/>
 
-        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="3">
+        <Border StrokeShape="RoundRectangle 60,60,60,60" VerticalOptions="Center" Padding="10" Grid.Column="0" Grid.Row="3" StrokeThickness="4">
             <VerticalStackLayout>
                 <Label Text="[Budget amount here]"  HorizontalTextAlignment="Center" FontSize="Title"/>
                 <Label Text="Amount Remaining" HorizontalTextAlignment="Center" FontSize="Subtitle"/>

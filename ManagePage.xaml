@@ -3,36 +3,90 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ExpenseTrackerPrototype.ManagePage">
 
-    <Grid HorizontalOptions="Center" Padding="15">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+    <ScrollView>
+        <VerticalStackLayout Spacing="220">
+            <Grid HorizontalOptions="Center" Padding="15" RowSpacing="100">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="15*"/>
-            <RowDefinition Height="60*"/>
-            <RowDefinition Height="15*"/>
-        </Grid.RowDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="15*"/>
+                    <RowDefinition Height="60*"/>
+                    <RowDefinition Height="15*"/>
+                </Grid.RowDefinitions>
 
-        <Label Text="Manage Purchase Categories" Grid.Row="0" FontSize="Title" HorizontalOptions="Center"/>
+                <Label Text="Manage Purchase Categories" Grid.Row="0" FontSize="Title" HorizontalOptions="Center"/>
 
-        <ListView Grid.Row="1" x:Name="CategoriesListView">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <ViewCell>
-                        <HorizontalStackLayout>
-                            <Label x:Name="CategoryLabel" HorizontalOptions="Start" Text="{Binding .}" VerticalOptions="Center"/>
-                            <Image x:Name="CategoryImage" HorizontalOptions="End"/>
-                        </HorizontalStackLayout>
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+                <ListView Grid.Row="1" x:Name="CategoriesListView">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <HorizontalStackLayout>
+                                    <Label x:Name="CategoryLabel" HorizontalOptions="Start" Text="{Binding .}" VerticalOptions="Center" FontSize="Medium"/>
+                                    <Image x:Name="CategoryImage" HorizontalOptions="End"/>
+                                </HorizontalStackLayout>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
 
-        <HorizontalStackLayout Grid.Row="2" Spacing="50" HorizontalOptions="Center">
-            <Button x:Name="DeleteCategoryButton" Text="Delete" HorizontalOptions="Start" FontSize="Large" WidthRequest="150" CornerRadius="40" Clicked="DeleteCategoryButton_Clicked"/>
-            <Button x:Name="NewCategoryButton" Text="+" HorizontalOptions="End" FontSize="Title" WidthRequest="125" CornerRadius="40" Clicked="NewCategoryButton_Clicked"/>
-        </HorizontalStackLayout>
+                <HorizontalStackLayout Grid.Row="2" Spacing="50" HorizontalOptions="Center">
+                    <Button x:Name="DeleteCategoryButton" Text="Delete" HorizontalOptions="Start" FontSize="Large" WidthRequest="150" CornerRadius="40" Clicked="DeleteCategoryButton_Clicked"/>
+                    <Button x:Name="NewCategoryButton" Text="+" HorizontalOptions="End" FontSize="Title" WidthRequest="125" CornerRadius="40" Clicked="NewCategoryButton_Clicked"/>
+                </HorizontalStackLayout>
 
-    </Grid>
+            </Grid>
+            <Grid Padding="15" RowSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Text="Set New Budget" FontSize="Title" HorizontalOptions="Center" Grid.Row="0"/>
+
+                <Border Grid.Row="1" StrokeShape="RoundRectangle 60,60,60,60" StrokeThickness="4">
+                    <Label Text="[Budget Amount]" FontSize="Title" HorizontalOptions="Center"/>
+                </Border>
+
+                <Grid Grid.Row="2" ColumnSpacing="10" RowSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="25*"/>
+                        <RowDefinition Height="25*"/>
+                        <RowDefinition Height="25*"/>
+                        <RowDefinition Height="25*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Button Text="1" Grid.Row="2" Grid.Column="2" Clicked="NumberButton_Clicked"/>
+                    <Button Text="2" Grid.Row="2" Grid.Column="1" Clicked="NumberButton_Clicked"/>
+                    <Button Text="3" Grid.Row="2" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                    <Button Text="4" Grid.Row="1" Grid.Column="2" Clicked="NumberButton_Clicked"/>
+                    <Button Text="5" Grid.Row="1" Grid.Column="1" Clicked="NumberButton_Clicked"/>
+                    <Button Text="6" Grid.Row="1" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                    <Button Text="7" Grid.Row="0" Grid.Column="2" Clicked="NumberButton_Clicked"/>
+                    <Button Text="8" Grid.Row="0" Grid.Column="1" Clicked="NumberButton_Clicked"/>
+                    <Button Text="9" Grid.Row="0" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                    <Button Text="0" Grid.Row="3" Grid.Column="0" Clicked="NumberButton_Clicked"/>
+                    <Button Text="." Grid.Row="3" Grid.Column="1" Clicked="DecimalPoint_Clicked"/>
+
+                    <Button Text="Back" Grid.Row="0" Grid.Column="3" Grid.RowSpan="2" Clicked="BackspaceButton_Clicked"/>
+                    
+                    <Button  Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
+                    <Button Text="Enter" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Grid.RowSpan="2" Clicked="EnterButton_Clicked"/>
+
+                </Grid>
+
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
